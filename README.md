@@ -2,6 +2,16 @@
 
 Decompilation of the **Vostok Engine** used by Survarium (v0.100b).
 
+**Matching ended in December 2026.** This repository preserves the partial
+reconstruction, build tools and final measurements. The rebuilt executable
+still differs from the original. The scores below measure code and data
+similarity. They do not establish that the game behaves identically.
+
+The last build is recorded under **CUR**. **MAX** combines the best result
+for each function across builds of its current source. For examples of
+differences that function scores can miss, see the
+[data comparison findings](https://github.com/srp-survarium/vostok/pull/613).
+
 <!-- match-score:start -->
 ## Match status
 
@@ -60,18 +70,9 @@ _Updated 2026-10-12._
 
 ## Branches
 
-```text
-v0.10b ----------------------> v0.10b-offline
-  |
-  v
-v0.20e
-```
-
-- [`v0.10b`](https://github.com/srp-survarium/vostok/tree/v0.10b#branches) - Survarium v0.100b (May 2013), byte-matching reconstruction
-- [`v0.10b-offline`](https://github.com/srp-survarium/vostok/tree/v0.10b-offline#branches) - `v0.10b` plus an offline single-player client
-- `v0.20e` - Survarium v0.20e target (planned)
-
-To play rather than match, use `v0.10b-offline`.
+- [`v0.10b`](https://github.com/srp-survarium/vostok/tree/v0.10b) holds the reconstruction of Survarium v0.100b (May 2013) and its matching tools.
+- [`v0.10b-offline`](https://github.com/srp-survarium/vostok/tree/v0.10b-offline) has the offline single-player client and its own build instructions.
+- [`xray-2.0-dsgn`](https://github.com/srp-survarium/vostok/tree/xray-2.0-dsgn) and [`xray-2.0-prog`](https://github.com/srp-survarium/vostok/tree/xray-2.0-prog) preserve the design and programmer versions of X-Ray 2.0 for reference.
 
 ## Requirements
 

@@ -16,6 +16,7 @@ from vostok.core import log, symbols
 from vostok.data import gate, pipeline, render_relocs
 from vostok.derive import roster
 from vostok.ledger import readme
+from vostok.tool import toolchain
 
 
 class SymbolBatchTests(unittest.TestCase):
@@ -217,6 +218,7 @@ class BuildDependencyTests(unittest.TestCase):
         self.patch(rebuild, '_acquire_build_lock')
         self.patch(rebuild, '_append_log')
         self.patch(rebuild, '_write_build_head')
+        self.setup_toolchain = self.patch(toolchain, 'setup')
         self.patch(rebuild.ninja_regen, 'regenerate')
         self.patch(rebuild, 'run_ninja', return_value=set())
         self.patch(rebuild.generate_structure, 'generate')
@@ -236,6 +238,7 @@ class BuildDependencyTests(unittest.TestCase):
 
     def test_build_passes_its_one_preparation_to_refresh(self):
         rebuild.main()
+        self.setup_toolchain.assert_called_once_with(set())
         self.prepare.assert_called_once_with()
         self.refresh.assert_called_once_with(prepared=self.prepared)
 
